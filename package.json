@@ -1,0 +1,63 @@
+{
+    "name": "@wzo/eslint-config",
+    "type": "module",
+    "version": "0.0.0",
+    "description": "Shared ESLint flat config (antfu-based) for @wzo projects",
+    "author": "nowo",
+    "license": "MIT",
+    "homepage": "https://github.com/nowo/eslint-config",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/nowo/eslint-config.git"
+    },
+    "bugs": "https://github.com/nowo/eslint-config/issues",
+    "keywords": [
+        "eslint",
+        "eslint-config",
+        "antfu",
+        "flat-config"
+    ],
+    "sideEffects": false,
+    "publishConfig": {
+        "access": "public"
+    },
+    "exports": {
+        ".": {
+            "import": {
+                "types": "./dist/index.d.mts",
+                "default": "./dist/index.mjs"
+            }
+        }
+    },
+    "main": "./dist/index.mjs",
+    "module": "./dist/index.mjs",
+    "types": "./dist/index.d.mts",
+    "files": [
+        "dist"
+    ],
+    "engines": {
+        "node": ">=18.18"
+    },
+    "scripts": {
+        "build": "tsdown",
+        "dev": "tsdown --watch",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "typecheck": "tsc --noEmit",
+        "prepublishOnly": "pnpm build",
+        "release": "changelogen --release --push"
+    },
+    "peerDependencies": {
+        "eslint": "^9.10.0 || ^10.0.0"
+    },
+    "dependencies": {
+        "@antfu/eslint-config": "^7.7.3"
+    },
+    "devDependencies": {
+        "changelogen": "^0.6.2",
+        "eslint": "^9.39.0",
+        "jiti": "^2.7.0",
+        "tsdown": "^0.18.0",
+        "typescript": "^5.9.3"
+    }
+}
