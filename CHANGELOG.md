@@ -1,6 +1,22 @@
 # Changelog
 
 
+## v0.0.3
+
+[compare changes](https://github.com/nowo/eslint-config/compare/v0.0.2...v0.0.3)
+
+### 🚀 Enhancements
+
+- **config:** Forbid calling methods directly on regex literals ([f0daa84](https://github.com/nowo/eslint-config/commit/f0daa84))
+
+### 📖 Documentation
+
+- **readme:** Document release workflow ([a21ba93](https://github.com/nowo/eslint-config/commit/a21ba93))
+
+### ❤️ Contributors
+
+- Nowo ([@nowo](https://github.com/nowo))
+
 ## v0.0.2
 
 [compare changes](https://github.com/nowo/eslint-config/compare/v0.0.1...v0.0.2)
