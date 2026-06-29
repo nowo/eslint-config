@@ -92,6 +92,19 @@ Everything follows antfu except these baked-in differences:
 - `yaml/indent`: off
 - Vue template tweaks (4-space `html-indent`, closing bracket on same line, `no-multiple-template-root` off)
 
+## Releasing
+
+Maintainers only. Publishing runs in GitHub Actions via npm
+[trusted publishing (OIDC)](https://docs.npmjs.com/trusted-publishers) — no npm token required.
+
+```bash
+pnpm release   # changelogen bumps the version, creates the tag, and pushes
+```
+
+Pushing a `v*` tag triggers [release.yml](.github/workflows/release.yml), which
+upgrades npm (OIDC needs npm ≥ 11.5.1), then `pnpm publish` — provenance is
+attached automatically. `prepublishOnly` rebuilds `dist` before publish.
+
 ## License
 
 [MIT](./LICENSE) © 2026 nowo
