@@ -42,6 +42,18 @@ export default function defineConfig(
                 'curly': ['error', 'multi-line', 'consistent'],
                 'style/brace-style': ['error', '1tbs', { allowSingleLine: true }],
                 'yaml/indent': 'off',
+                // 前两条沿用 antfu 默认（覆盖时需保留，否则会丢失）；最后一条是本团队约定：
+                // 禁止直接在正则字面量上调用方法/属性（如 /re/.test(x)），要求先提取为
+                // 变量或对象属性再用（re.test(x) / reg.email.test(x)）。
+                'no-restricted-syntax': [
+                    'error',
+                    'TSEnumDeclaration[const=true]',
+                    'TSExportAssignment',
+                    {
+                        selector: 'MemberExpression[object.regex]',
+                        message: '不要直接在正则字面量上调用方法/属性，请先提取为变量或对象属性后再使用。',
+                    },
+                ],
             },
         },
         {
